@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-tertiary-container": "#d37758",
+          "surface-bright": "#363a3b",
+          "tertiary-container": "#501300",
+          "on-primary": "#0d2c6e",
+          "secondary-container": "#3f465c",
+          "background": "#101415",
+          "surface-tint": "#b3c5ff",
+          "primary-fixed-dim": "#b3c5ff",
+          "on-surface": "#e0e3e5",
+          "secondary-fixed-dim": "#bec6e0",
+          "error-container": "#93000a",
+          "on-primary-fixed-variant": "#2a4386",
+          "tertiary": "#ffb59e",
+          "on-primary-fixed": "#00174a",
+          "primary": "#b3c5ff",
+          "primary-container": "#002366",
+          "error": "#ffb4ab",
+          "primary-fixed": "#dbe1ff",
+          "on-tertiary-fixed-variant": "#783018",
+          "inverse-on-surface": "#2d3133",
+          "on-error": "#690005",
+          "on-secondary-container": "#adb4ce",
+          "surface-variant": "#323537",
+          "on-primary-container": "#758dd5",
+          "on-background": "#e0e3e5",
+          "surface-container": "#1d2022",
+          "on-tertiary": "#5b1b04",
+          "tertiary-fixed-dim": "#ffb59e",
+          "on-secondary": "#283044",
+          "outline-variant": "#444650",
+          "surface": "#101415",
+          "outline": "#8e909c",
+          "on-error-container": "#ffdad6",
+          "on-secondary-fixed": "#131b2e",
+          "surface-dim": "#101415",
+          "inverse-surface": "#e0e3e5",
+          "on-secondary-fixed-variant": "#3f465c",
+          "surface-container-highest": "#323537",
+          "on-surface-variant": "#c5c6d2",
+          "surface-container-low": "#191c1e",
+          "on-tertiary-fixed": "#390b00",
+          "inverse-primary": "#435b9f",
+          "secondary": "#bec6e0",
+          "surface-container-lowest": "#0b0f10",
+          "tertiary-fixed": "#ffdbd0",
+          "surface-container-high": "#272a2c",
+          "secondary-fixed": "#dae2fd"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "container-max": "1280px",
+          "gutter": "24px",
+          "sm": "16px",
+          "md": "24px",
+          "lg": "48px",
+          "xs": "8px",
+          "xl": "80px",
+          "base": "4px"
+        },
+        "fontFamily": {
+          "h3": ["Space Grotesk"],
+          "body-lg": ["Inter"],
+          "h1": ["Space Grotesk"],
+          "h2": ["Space Grotesk"],
+          "body-md": ["Inter"],
+          "label-caps": ["Inter"]
+        },
+        "fontSize": {
+          "h3": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+          "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+          "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+          "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}]
+        }
+      },
+    },
+  }
+</script>
+<style>
+  .glass-card {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(179, 197, 255, 0.1);
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  body { min-height: max(884px, 100dvh); }
+</style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body-md overflow-x-hidden">
+
+<!-- Header -->
+<header class="flex justify-between items-center px-6 h-16 w-full fixed top-0 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/50 shadow-lg shadow-blue-900/20 z-50">
+  <div class="flex items-center gap-4">
+    <span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-slate-800/50 p-2 rounded-full transition-colors duration-200">menu</span>
+    <h1 class="text-xl font-bold text-blue-600 dark:text-blue-500 tracking-widest font-['Space_Grotesk']">NASCON DBMS</h1>
+  </div>
+  <div class="flex items-center gap-6">
+    <div class="hidden md:flex items-center gap-4">
+      <span class="font-['Space_Grotesk'] text-slate-400 text-xs tracking-wider uppercase">Welcome, <span id="user-name">...</span></span>
+      <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+    </div>
+    <!-- Avatar with first letter -->
+    <div class="w-8 h-8 rounded-full border border-blue-500/30 bg-primary-container flex items-center justify-center text-primary font-bold text-sm cursor-pointer" 
+         id="user-avatar" onclick="logout()">?</div>
+  </div>
+</header>
+
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-full w-72 flex flex-col pt-20 bg-slate-900 border-r border-slate-800 shadow-2xl shadow-black z-40 hidden md:flex">
+  <div class="px-6 mb-8 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-xl">N</div>
+    <div>
+      <p class="font-['Space_Grotesk'] uppercase tracking-wider text-xs font-bold text-emerald-500">NASCON Portal</p>
+      <p class="text-[10px] text-slate-500 font-medium" id="user-email">Loading...</p>
+    </div>
+  </div>
+  <nav class="flex-1">
+    <a class="text-slate-400 flex items-center px-6 py-4 hover:bg-slate-800/50 hover:text-emerald-300 transition-all hover:translate-x-1 duration-200" href="admin_dashboard.html">
+      <span class="material-symbols-outlined mr-4">dashboard</span>
+      <span class="font-['Space_Grotesk'] uppercase tracking-wider text-xs font-bold">Dashboard</span>
+    </a>
+    <a class="text-slate-400 flex items-center px-6 py-4 hover:bg-slate-800/50 hover:text-emerald-300 transition-all hover:translate-x-1 duration-200" href="events.html">
+      <span class="material-symbols-outlined mr-4">event</span>
+      <span class="font-['Space_Grotesk'] uppercase tracking-wider text-xs font-bold">Events</span>
+    </a>
+    <a class="text-slate-400 flex items-center px-6 py-4 hover:bg-slate-800/50 hover:text-emerald-300 transition-all hover:translate-x-1 duration-200" href="venues.html">
+      <span class="material-symbols-outlined mr-4">location_on</span>
+      <span class="font-['Space_Grotesk'] uppercase tracking-wider text-xs font-bold">Venues</span>
+    </a>
+    <a class="text-slate-400 flex items-center px-6 py-4 hover:bg-slate-800/50 hover:text-emerald-300 transition-all hover:translate-x-1 duration-200" href="judging.html">
+      <span class="material-symbols-outlined mr-4">gavel</span>
+      <span class="font-['Space_Grotesk'] uppercase tracking-wider text-xs font-bold">Judging</span>
+    </a>
+    <a class="text-emerald-400 bg-emerald-500/10 border-r-2 border-emerald-500 flex items-center px-6 py-4 transition-all hover:translate-x-1 duration-200" href="participant_dashboard.html">
+      <span class="material-symbols-outlined mr-4">account_tree</span>
+      <span class="font-['Space_Grotesk'] uppercase tracking-wider text-xs font-bold">Portal</span>
+    </a>
+  </nav>
+  <div class="p-6 border-t border-slate-800">
+    <button onclick="logout()" class="text-slate-400 flex items-center px-0 py-2 hover:text-red-400 transition-all w-full">
+      <span class="material-symbols-outlined mr-4">logout</span>
+      <span class="font-['Space_Grotesk'] uppercase tracking-wider text-xs font-bold">Logout</span>
+    </button>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main class="lg:ml-72 pt-24 pb-12 px-6 min-h-screen">
+  <div class="max-w-container-max mx-auto">
+
+    <!-- Page Header -->
+    <header class="mb-10">
+      <h2 class="font-h1 text-h1 text-on-surface mb-2">Participant Portal</h2>
+      <p class="text-on-surface-variant font-body-lg">Manage your registrations, track payments, and access event credentials.</p>
+    </header>
+
+    <!-- Top Cards -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+
+      <!-- Payment Summary Card -->
+      <div class="lg:col-span-2 glass-card rounded-xl p-8 flex flex-col justify-between relative overflow-hidden group">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-all duration-500"></div>
+        <div class="relative z-10">
+          <span class="font-label-caps text-primary mb-4 block">PAYMENT SUMMARY</span>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <h3 id="payment-total" class="text-5xl font-h1 text-on-surface mb-2 tracking-tight">—</h3>
+              <div class="flex items-center gap-2 text-emerald-400">
+                <span class="material-symbols-outlined text-sm">check_circle</span>
+                <span id="payment-percent" class="text-sm font-medium">Loading...</span>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <button id="make-payment-btn" class="bg-primary text-on-primary font-label-caps px-6 py-3 rounded hover:bg-opacity-90 transition-all flex items-center gap-2">
+                <span class="material-symbols-outlined text-base">payments</span>
+                MAKE PAYMENT
+              </button>
+              <button class="border border-outline text-on-surface font-label-caps px-6 py-3 rounded hover:bg-slate-800/50 transition-all">
+                HISTORY
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 grid grid-cols-3 gap-4 border-t border-slate-800 pt-6">
+          <div>
+            <p class="text-slate-500 text-xs font-label-caps mb-1">Total Due</p>
+            <p id="payment-due" class="text-on-surface font-medium">—</p>
+          </div>
+          <div>
+            <p class="text-slate-500 text-xs font-label-caps mb-1">Paid</p>
+            <p id="payment-paid" class="text-on-surface font-medium">—</p>
+          </div>
+          <div>
+            <p class="text-slate-500 text-xs font-label-caps mb-1">Remaining</p>
+            <p id="payment-remaining" class="text-error font-medium">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registration Status Card -->
+      <div class="glass-card rounded-xl p-8 border-emerald-500/20 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 100% 0%, #10b981 0%, transparent 50%);"></div>
+        <div>
+          <span class="font-label-caps text-emerald-400 mb-4 block">REGISTRATION STATUS</span>
+          <div class="flex items-center justify-center py-6">
+            <div class="relative w-32 h-32 flex items-center justify-center">
+              <svg class="w-full h-full -rotate-90">
+                <circle class="text-slate-800" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+                <circle id="reg-status-circle" class="text-emerald-500" cx="64" cy="64" fill="transparent" r="58"
+                  stroke="currentColor" stroke-dasharray="364" stroke-dashoffset="364" stroke-width="8"
+                  style="transition: stroke-dashoffset 0.6s ease;"></circle>
+              </svg>
+              <span id="reg-status-count" class="absolute text-2xl font-h2 text-on-surface">—</span>
+            </div>
+          </div>
+          <p id="reg-pending-note" class="text-center text-on-surface-variant text-sm mt-4 italic">Loading...</p>
+        </div>
+        <button class="w-full mt-6 border border-emerald-500/30 text-emerald-400 font-label-caps py-3 rounded hover:bg-emerald-500/10 transition-all">
+          VIEW CREDENTIALS
+        </button>
+      </div>
+    </div>
+
+    <!-- Registrations Table -->
+    <div class="glass-card rounded-xl overflow-hidden border border-slate-800/50">
+      <div class="px-8 py-6 border-b border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <h3 class="font-h3 text-on-surface">Active Registrations</h3>
+        <div class="flex items-center bg-slate-900 border border-slate-800 rounded px-3 py-1.5 w-full md:w-72">
+          <span class="material-symbols-outlined text-slate-500 text-sm">search</span>
+          <input class="bg-transparent border-none focus:ring-0 text-sm w-full text-on-surface placeholder:text-slate-600"
+            placeholder="Filter events..." type="text"/>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead>
+            <tr class="bg-slate-900/50">
+              <th class="px-8 py-4 font-label-caps text-xs text-slate-500 uppercase tracking-widest">Event Name</th>
+              <th class="px-8 py-4 font-label-caps text-xs text-slate-500 uppercase tracking-widest">Category</th>
+              <th class="px-8 py-4 font-label-caps text-xs text-slate-500 uppercase tracking-widest">Date &amp; Time</th>
+              <th class="px-8 py-4 font-label-caps text-xs text-slate-500 uppercase tracking-widest">Status</th>
+              <th class="px-8 py-4 font-label-caps text-xs text-slate-500 uppercase tracking-widest text-right">Fee</th>
+              <th class="px-8 py-4"></th>
+            </tr>
+          </thead>
+          <tbody id="registrations-tbody" class="divide-y divide-slate-800/50">
+            <!-- Populated by stuportal.js -->
+            <tr>
+              <td colspan="6" class="px-8 py-12 text-center text-slate-500">
+                <div class="flex items-center justify-center gap-3">
+                  <svg class="animate-spin h-5 w-5 text-primary" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                  </svg>
+                  Loading your registrations...
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="px-8 py-4 border-t border-slate-800 flex justify-between items-center text-xs text-slate-500 font-label-caps">
+        <span id="reg-count">Loading...</span>
+        <div class="flex gap-4">
+          <button class="hover:text-primary transition-colors">EXPORT LIST</button>
+          <button class="hover:text-primary transition-colors">PRINT ALL INVOICES</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Mobile Bottom Nav -->
+<div class="lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-slate-950 border-t border-slate-800 flex items-center justify-around px-4 z-50">
+  <button class="flex flex-col items-center gap-1 text-slate-400" onclick="window.location.href='admin_dashboard.html'">
+    <span class="material-symbols-outlined">dashboard</span>
+    <span class="text-[10px] font-label-caps">HOME</span>
+  </button>
+  <button class="flex flex-col items-center gap-1 text-emerald-400">
+    <span class="material-symbols-outlined">account_tree</span>
+    <span class="text-[10px] font-label-caps">PORTAL</span>
+  </button>
+  <button class="flex flex-col items-center gap-1 text-slate-400" onclick="window.location.href='events.html'">
+    <span class="material-symbols-outlined">event</span>
+    <span class="text-[10px] font-label-caps">EVENTS</span>
+  </button>
+  <button class="flex flex-col items-center gap-1 text-slate-400" onclick="logout()">
+    <span class="material-symbols-outlined">logout</span>
+    <span class="text-[10px] font-label-caps">LOGOUT</span>
+  </button>
+</div>
+
+<script src="stuportal.js"></script>
+</body>
+</html>
